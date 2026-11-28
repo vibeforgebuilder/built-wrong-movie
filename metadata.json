@@ -1,0 +1,6 @@
+{
+  "name": "RailCut Studio",
+  "description": "Interactive 2D-on-3D Video-as-Code studio and thermal expansion railroad simulator powered by Three.js, Remotion code export, and Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
