@@ -34,6 +34,7 @@ interface StageViewportProps {
   thermalLab: ThermalLabState;
   zenMode: boolean;
   onToggleZenMode: () => void;
+  onCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
 }
 
 const _camPos = new THREE.Vector3();
@@ -65,6 +66,7 @@ export const StageViewport: React.FC<StageViewportProps> = ({
   isPlaying,
   thermalLab,
   zenMode,
+  onCanvasReady,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
@@ -146,11 +148,14 @@ export const StageViewport: React.FC<StageViewportProps> = ({
       renderer = new THREE.WebGLRenderer({
         antialias: !isSoftwareGl,
         powerPreference: 'high-performance',
+        preserveDrawingBuffer: true,
       });
     } catch {
       setWebglUnavailable(true);
       return;
     }
+
+    onCanvasReady?.(renderer.domElement);
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
@@ -724,11 +729,12 @@ export const StageViewport: React.FC<StageViewportProps> = ({
       newspaperTex.dispose();
       shadowTex.dispose();
       renderer.dispose();
+      onCanvasReady?.(null);
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [onCanvasReady]);
 
   useEffect(() => {
     requestRenderRef.current?.();
