@@ -18,7 +18,7 @@ Interactive **2D-on-3D Video-as-Code** vertical animation engine (`9:16` · `108
 
 ### Prerequisites
 
-- **Node.js** `20+` (Node `22` recommended) and `npm`
+- **Node.js** `24+` and `npm`
 
 ### 1. Install dependencies
 
